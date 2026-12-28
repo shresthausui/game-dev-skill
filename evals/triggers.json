@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "attribution": "Format adapted from awesome-gamedev-agent-skills evals (should-trigger + near-miss per skill), ANTHROPIC eval-driven authoring practice.",
+  "skills": [
+    {
+      "skill": "game-development",
+      "should_trigger": [
+        "start a session on my game repo and pick up where we left off",
+        "set up a new Godot game project with docs so future sessions have context",
+        "adopt this existing Unity project into our doc system without changing the game"
+      ],
+      "near_miss": [
+        {"prompt": "playtest my build and tell me if the last task is really done", "expected": "qa"}
+      ]
+    },
+    {
+      "skill": "game-planning",
+      "should_trigger": [
+        "turn my one-sentence racing game idea into a brief and a plan",
+        "Phase 4 in my roadmap is just a placeholder, define the tasks with acceptance criteria",
+        "we have scope creep, help me cut this game down to an MVP"
+      ],
+      "near_miss": [
+        {"prompt": "spec the exact damage formula and TTK for the new enemy", "expected": "game-design"}
+      ]
+    },
+    {
+      "skill": "game-design",
+      "should_trigger": [
+        "design the difficulty curve so it doesn't flatline by level 10",
+        "write a spec for the combo system including edge cases and tuning data",
+        "review whether this level gating can soft-lock the player"
+      ],
+      "near_miss": [
+        {"prompt": "implement the combo counter in code with unit tests", "expected": "gameplay-engineering"}
+      ]
+    },
+    {
+      "skill": "gameplay-engineering",
+      "should_trigger": [
+        "move the scoring rules out of the UI into a pure testable module",
+        "add a behaviour-tree guard enemy with deterministic seeded tests",
+        "implement the camera follow with deadzone and look-ahead"
+      ],
+      "near_miss": [
+        {"prompt": "players should be able to rebind the dash key to a gamepad button", "expected": "input-and-controls"}
+      ]
+    },
+    {
+      "skill": "input-and-controls",
+      "should_trigger": [
+        "holding right should keep sliding like DAS with a delay then repeat",
+        "add touch gestures: drag to move, flick down to hard drop, tap to spin",
+        "let players rebind keys and detect conflicts"
+      ],
+      "near_miss": [
+        {"prompt": "make the landing squash and stretch with dust particles", "expected": "gameplay-animation-smoothness"}
+      ]
+    },
+    {
+      "skill": "game-ui",
+      "should_trigger": [
+        "the HUD text is unreadable on the small window size",
+        "build the pause menu with proper focus for gamepad navigation",
+        "buttons on hidden menus still receive clicks behind the overlay"
+      ],
+      "near_miss": [
+        {"prompt": "the menu transition should ease out over 200ms", "expected": "gameplay-animation-smoothness"}
+      ]
+    },
+    {
+      "skill": "gameplay-animation-smoothness",
+      "should_trigger": [
+        "audit why movement and line clears feel janky and floaty",
+        "add juice: hit-stop, squash on landing, proportional reward bursts",
+        "the clear celebration blocks input for a second, fix the pacing"
+      ],
+      "near_miss": [
+        {"prompt": "the game drops to 20 FPS during clears, profile it", "expected": "game-performance"}
+      ]
+    },
+    {
+      "skill": "game-audio",
+      "should_trigger": [
+        "add synth SFX with no audio files, throttled so movement ticks don't spam",
+        "music doubles up after restarting a level",
+        "players need separate music and effects volume sliders"
+      ],
+      "near_miss": [
+        {"prompt": "sync the drum hit exactly to the landing animation beat", "expected": "gameplay-animation-smoothness"}
+      ]
+    },
+    {
+      "skill": "game-art-assets",
+      "should_trigger": [
+        "lock our sprite style with a style bible and master anchors",
+        "sprites look blurry and atlas edges bleed at small sizes",
+        "audit these downloaded assets and record their licences"
+      ],
+      "near_miss": [
+        {"prompt": "redesign the main menu layout so it fits a phone screen", "expected": "game-ui"}
+      ]
+    },
+    {
+      "skill": "save-and-progression",
+      "should_trigger": [
+        "persist best score per difficulty even if the save file is corrupt",
+        "add save slots with autosave that can't destroy the old save mid-write",
+        "migrate version 1 saves to the new format without losing progress"
+      ],
+      "near_miss": [
+        {"prompt": "decide what rewards each achievement should unlock", "expected": "game-design"}
+      ]
+    },
+    {
+      "skill": "qa",
+      "should_trigger": [
+        "verify the last task is actually done before we mark it complete",
+        "playtest the build and file any bugs with severity and evidence",
+        "run a regression pass after the input refactor"
+      ],
+      "near_miss": [
+        {"prompt": "audit the animation feel across all areas and score smoothness", "expected": "gameplay-animation-smoothness"}
+      ]
+    },
+    {
+      "skill": "game-performance",
+      "should_trigger": [
+        "the game stutters every time enemies spawn, find the frame spike",
+        "profile whether we're CPU or GPU bound on the min-spec laptop",
+        "draw calls exploded after adding particles"
+      ],
+      "near_miss": [
+        {"prompt": "the jump feels floaty and weightless", "expected": "gameplay-animation-smoothness"}
+      ]
+    },
+    {
+      "skill": "release-and-publishing",
+      "should_trigger": [
+        "prepare the Steam build: version, depots, beta branch, changelog",
+        "cut version 1.2.1 and write patch notes for players",
+        "ship a hotfix for the crash on old saves"
+      ],
+      "near_miss": [
+        {"prompt": "the shipped build crashes on launch, reproduce and fix it", "expected": "qa"}
+      ]
+    },
+    {
+      "skill": "doc-optimization",
+      "should_trigger": [
+        "our docs duplicated everything and sessions burn context loading them, compress safely",
+        "restructure the markdown so only the essentials load every session",
+        "these two design docs contradict each other, flag and consolidate without losing meaning"
+      ],
+      "near_miss": [
+        {"prompt": "write the GDD section for the new crafting system", "expected": "game-design"}
+      ]
+    }
+  ]
+}
